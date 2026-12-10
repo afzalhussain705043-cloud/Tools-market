@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102947"><link rel="manifest" href="manifest.webmanifest">
+<title>TOOLS MARKET</title>
+<style>
+:root{--navy:#102947;--blue:#1764ad;--bg:#f3f6fa;--muted:#66758a;--line:#e1e7ef;--green:#17865b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,Arial;color:#172336}
+header{background:var(--navy);color:#fff;padding:16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
+.brand{font-size:22px;font-weight:850;letter-spacing:1px}.sub{font-size:11px;color:#d4dfed;margin-top:3px}
+.contact{font-size:12px;margin-top:8px}.contact a{color:white}
+nav{display:flex;overflow:auto;gap:7px;padding:9px;background:white;position:sticky;top:89px;z-index:4;border-bottom:1px solid var(--line)}
+button{border:0;border-radius:10px;padding:11px 13px;font-weight:700;cursor:pointer;background:#eaf0f7;color:var(--navy)}
+nav button{white-space:nowrap}nav button.active,.primary{background:var(--blue);color:white}
+main{max-width:960px;margin:auto;padding:15px}.hidden{display:none!important}
+.hero{background:linear-gradient(130deg,#102947,#286bb4);color:white;padding:20px;border-radius:17px;margin-bottom:15px}
+.hero h1{font-size:23px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:13px}
+.product{display:flex;flex-direction:column;gap:7px}.photo{height:105px;border-radius:11px;background:#edf2f8;display:grid;place-items:center;font-size:40px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:contain}.price{font-size:19px;font-weight:850;color:var(--blue)}
+.pill{font-size:11px;padding:5px 8px;border-radius:30px;background:#eaf0f7;display:inline-block}
+label{display:block;font-size:13px;font-weight:700;margin-top:8px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5deea;border-radius:10px;background:#fff;font:inherit;margin:5px 0 9px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.btn{margin:3px 2px 3px 0}.small{font-size:12px;padding:8px 10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.item:last-child{border:0}.notice{background:#fff7df;border:1px solid #f0dda1;border-radius:11px;padding:11px;color:#624d16;font-size:12px;margin:10px 0}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:17px 0 10px}
+h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:0 0 5px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px}
+.stat{font-size:23px;font-weight:850;color:var(--blue)}.statlabel{font-size:12px;color:var(--muted)}
+</style></head>
+<body>
+<header><div class="brand">🛠 TOOLS MARKET</div><div class="sub">POWER TOOLS • SALES • REPAIR</div><div class="contact">Call / WhatsApp: <a href="https://wa.me/919905770817">9905770817</a></div></header>
+<nav>
+<button class="active" data-page="shop">Shop</button><button data-page="repair">Repairing</button><button data-page="track">My Requests</button><button data-page="admin">Owner Login</button>
+</nav>
+<main>
+<section id="shop">
+<div class="hero"><h1>Tools aur Service, ek hi jagah</h1><div>Khunti • Jamshedpur • Jharkhand</div><p style="font-size:13px;margin-bottom:0">Products browse karein, order karein ya machine repairing book karein.</p></div>
+<div class="row"><input id="search" placeholder="Product search..."><select id="category"><option value="">All categories</option></select></div><label>Choose branch</label><select id="shopBranch"><option value="Khunti">Khunti Branch</option><option value="Jamshedpur">Jamshedpur Branch</option></select>
+<div id="productGrid" class="grid"></div>
+<div class="card" style="margin-top:14px"><div class="sectionhead"><h2>🛒 Your Cart</h2><span id="cartCount" class="pill">0 items</span></div><div id="cartList"></div><h3 id="cartTotal">Total: ₹0</h3><button class="primary btn" onclick="checkout()">Checkout</button></div>
+<div class="sectionhead"><h2>Our Branches</h2></div><div class="grid">
+<div class="card"><h3>📍 Khunti Branch</h3><div class="muted">Khunti, Jharkhand</div></div>
+<div class="card"><h3>📍 Jamshedpur Branch</h3><div class="muted">Jamshedpur, Jharkhand</div></div></div>
+</section>
+<section id="repair" class="hidden"><div class="card"><h2>Repairing Booking</h2><p class="muted">Machine shop par jama karein ya pickup request karein.</p>
+<form id="repairForm">
+<label>Name</label><input name="name" required placeholder="Customer name">
+<label>Mobile</label><input name="phone" required inputmode="tel" pattern="[0-9+ ]{10,15}" placeholder="Mobile number">
+<label>Machine / Product</label><input name="machine" required placeholder="Drill, grinder, cutter...">
+<label>Problem details</label><textarea name="problem" rows="3" required placeholder="Machine mein kya problem hai?"></textarea>
+<label>Service option</label><select name="method"><option>Shop par drop karunga</option><option>Home pickup chahiye</option></select>
+<label>Preferred branch</label><select name="branch"><option>Khunti</option><option>Jamshedpur</option></select>
+<label>Address / District</label><textarea name="address" rows="2" required placeholder="Full address, district, PIN"></textarea>
+<button class="primary">Repair request submit karein</button></form></div></section>
+<section id="track" class="hidden"><div class="card"><h2>My Requests</h2><label>Mobile number se requests dekhein</label><input id="trackPhone" placeholder="Mobile number"><button class="primary" onclick="trackRequests()">Search</button><div id="tracked"></div></div></section>
+<section id="admin" class="hidden">
+<div id="login" class="card"><h2>Owner Login</h2><p class="muted">Owner dashboard private hai.</p><label>Password</label><input id="adminPass" type="password" placeholder="Password"><button class="primary" onclick="adminLogin()">Login</button><div class="muted">First-time use par local owner password set karein.</div></div>
+<div id="dashboard" class="hidden">
+<h2>Owner Dashboard</h2><div class="notice">Important: Abhi data isi device/browser mein save hota hai. Dono branches aur customers ke phones par live sync ke liye online database/hosting connect karna hoga. Is demo ko live business orders ke liye tab tak use na karein.</div>
+<div class="grid">
+<div class="card"><div class="stat" id="statProducts">0</div><div class="statlabel">Products</div></div>
+<div class="card"><div class="stat" id="statOrders">0</div><div class="statlabel">Orders / Requests</div></div>
+<div class="card"><div class="stat" id="statPending">0</div><div class="statlabel">Pending</div></div></div>
+<div class="card" style="margin-top:12px"><h2>Add Product</h2><form id="addProduct">
+<label>Product name</label><input name="name" required placeholder="Product name">
+<div class="row"><div><label>Price (₹)</label><input name="price" type="number" min="1" required></div><div><label>Quantity</label><input name="qty" type="number" min="0" required></div></div>
+<label>Category</label><input name="category" placeholder="Drill / Grinder / Spare parts">
+<label>Manufacturer / Brand</label><input name="brand" placeholder="Manufacturer name">
+<label>Branch stock</label><div class="row"><div><label>Khunti quantity</label><input name="khunti" type="number" min="0" value="0"></div><div><label>Jamshedpur quantity</label><input name="jamshedpur" type="number" min="0" value="0"></div></div>
+<label>Product photo (optional)</label><input name="photoFile" type="file" accept="image/*"><input name="photo" placeholder="Or paste image URL (optional)">
+<button class="primary">Save Product</button></form></div>
+<div class="card" style="margin-top:12px"><h2>Manage Products</h2><div id="manageProducts"></div></div>
+<div class="card" style="margin-top:12px"><h2>Orders & Repair Requests</h2><div id="manageRequests"></div></div>
+<div class="card" style="margin-top:12px"><h2>Data Backup</h2><p class="muted">Products aur requests ka backup isi device se download karein.</p><button class="small" onclick="backupData()">Download Backup</button><label>Restore backup</label><input id="restoreFile" type="file" accept="application/json"><button class="small" onclick="restoreData()">Restore Data</button></div><button onclick="adminLogout()">Logout</button>
+</div></section>
+</main><footer>TOOLS MARKET • Khunti & Jamshedpur</footer>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>JSON.parse(localStorage.getItem('tmf_'+k)||JSON.stringify(d));
+let products=load('products',[]),cart=load('cart',[]),requests=load('requests',[]),isAdmin=false;
+const save=()=>{localStorage.setItem('tmf_products',JSON.stringify(products));localStorage.setItem('tmf_cart',JSON.stringify(cart));localStorage.setItem('tmf_requests',JSON.stringify(requests));};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function page(id){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));render();}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+function render(){
+let q=($('search')?.value||'').toLowerCase(),cat=$('category')?.value||'';
+let cats=[...new Set(products.map(p=>p.category).filter(Boolean))];$('category').innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option ${cat===c?'selected':''}>${esc(c)}</option>`).join('');
+let branch=$('shopBranch')?.value||'Khunti';
+let shown=products.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
+$('productGrid').innerHTML=shown.map(p=>`<div class="card product"><div class="photo">${p.photo?`<img src="${esc(p.photo)}" alt="">`:'🛠️'}</div><h3>${esc(p.name)}</h3><div class="muted">${esc(p.brand||p.category||'Power Tools')}</div><div class="price">₹${p.price}</div><span class="pill">${branchStock(p,branch)>0?'Available • '+branchStock(p,branch)+' in '+branch:'Out of stock at '+branch}</span><button class="primary small" ${branchStock(p,branch)<1?'disabled':''} onclick="addCart(${p.id})">Add to cart</button></div>`).join('')||'<div class="muted">Products abhi owner upload karega.</div>';
+let total=0,count=0;$('cartList').innerHTML=cart.map(c=>{let p=products.find(x=>x.id===c.id);if(!p)return'';total+=p.price*c.qty;count+=c.qty;return `<div class="item"><span>${esc(p.name)} × ${c.qty}<br><small>${esc(c.branch||'Khunti')}</small></span><span><b>₹${p.price*c.qty}</b> <button class="small" onclick="removeCart(${p.id})">−</button></span></div>`}).join('')||'<p class="muted">Cart empty hai.</p>';
+$('cartTotal').textContent='Total: ₹'+total;$('cartCount').textContent=count+' items';
+if(isAdmin)renderAdmin();
+}
+function branchStock(p,b){return Number(b==='Khunti'?(p.khunti??p.qty):(p.jamshedpur??p.qty));}
+function addCart(id){let p=products.find(x=>x.id===id),b=$('shopBranch').value;if(!p||branchStock(p,b)<1)return;let c=cart.find(x=>x.id===id&&x.branch===b);if(c)c.qty=Math.min(branchStock(p,b),c.qty+1);else cart.push({id,qty:1,branch:b});save();render();}
+function removeCart(id){let c=cart.find(x=>x.id===id);if(c){c.qty--;if(c.qty<=0)cart=cart.filter(x=>x!==c)}save();render();}
+function checkout(){if(!cart.length)return alert('Cart empty hai');let name=prompt('Customer name?');if(!name)return;let phone=prompt('Mobile number?');if(!phone)return;if(!/^[0-9+ ]{10,15}$/.test(phone.trim()))return alert('Sahi mobile number daalein');let address=prompt('Full delivery address aur district?');if(!address)return;let branch=cart[0].branch||$('shopBranch').value;if(cart.some(c=>(c.branch||branch)!==branch))return alert('Ek order mein ek hi branch select karein.');for(let c of cart){let p=products.find(x=>x.id===c.id);if(!p||branchStock(p,branch)<c.qty)return alert('Stock available nahi hai: '+(p?.name||'product'));}let payment=prompt('Payment mode: COD ya UPI','COD')||'COD';let lines=cart.map(c=>{let p=products.find(x=>x.id===c.id);return p?`${p.name} x ${c.qty}`:''}).join(', ');let total=cart.reduce((sum,c)=>{let p=products.find(x=>x.id===c.id);return sum+(p?p.price*c.qty:0)},0);requests.unshift({id:Date.now(),type:'Product order',name:name.trim(),phone:phone.trim(),address,branch,payment,detail:lines,total,status:'New',date:new Date().toLocaleString()});cart.forEach(c=>{let p=products.find(x=>x.id===c.id);if(p){if(branch==='Khunti')p.khunti=Math.max(0,branchStock(p,branch)-c.qty);else p.jamshedpur=Math.max(0,branchStock(p,branch)-c.qty);p.qty=Number(p.khunti||0)+Number(p.jamshedpur||0);}});cart=[];save();render();alert('Order is device par save hua. Live order receiving ke liye online backend abhi connect karna baaki hai.');}
+$('repairForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));requests.unshift({id:Date.now(),type:'Repair request',...d,detail:d.machine+' — '+d.problem,status:'New',date:new Date().toLocaleString()});save();e.target.reset();alert('Demo repair request save hui.');page('track');$('trackPhone').value=d.phone;trackRequests();};
+function trackRequests(){let ph=$('trackPhone').value.trim();let list=requests.filter(r=>r.phone===ph);$('tracked').innerHTML=list.map(r=>`<div class="item"><span><b>${esc(r.type)}</b><br>${esc(r.detail)}<br><span class="pill">${esc(r.status)}</span></span><small>${esc(r.date)}</small></div>`).join('')||'<p class="muted">Is number ke liye koi request nahi mili.</p>';}
+function adminLogin(){let saved=localStorage.getItem('tmf_owner_password');if(!saved){let a=$('adminPass').value;if(a.length<6)return alert('Kam se kam 6 character ka password rakhein');localStorage.setItem('tmf_owner_password',a);alert('Owner password set ho gaya.');saved=a;}if($('adminPass').value===saved){isAdmin=true;$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');renderAdmin()}else alert('Password incorrect');}
+function adminLogout(){isAdmin=false;$('login').classList.remove('hidden');$('dashboard').classList.add('hidden');$('adminPass').value='';}
+$('addProduct').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let photo=d.photo||'';let file=e.target.elements.photoFile.files[0];if(file){if(file.size>1500000)return alert('Photo 1.5 MB se chhoti rakhein');photo=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});}let khunti=+d.khunti,jamshedpur=+d.jamshedpur;products.push({id:Date.now(),name:d.name.trim(),price:+d.price,qty:khunti+jamshedpur,category:d.category,brand:d.brand,khunti,jamshedpur,photo});save();e.target.reset();render();alert('Product add ho gaya.');};
+function renderAdmin(){ $('statProducts').textContent=products.length;$('statOrders').textContent=requests.length;$('statPending').textContent=requests.filter(r=>r.status!=='Completed').length;
+$('manageProducts').innerHTML=products.map(p=>`<div class="item"><span><b>${esc(p.name)}</b><br><small>₹${p.price} • Total stock ${p.qty} • Khunti ${p.khunti??0} / Jamshedpur ${p.jamshedpur??0}</small></span><button class="small" onclick="deleteProduct(${p.id})">Delete</button></div>`).join('')||'<p class="muted">No products yet.</p>';
+$('manageRequests').innerHTML=requests.map(r=>`<div class="item"><span><b>${esc(r.type)} #${r.id}</b><br><small>${esc(r.name||'')} • ${esc(r.phone||'')} • ${esc(r.branch||'')}</small><br><small>${esc(r.detail||'')} ${r.total?' • ₹'+r.total:''} ${r.payment?' • '+esc(r.payment):''}</small><br><span class="pill">${esc(r.status)}</span></span><button class="small" onclick="completeRequest(${r.id})">Complete</button></div>`).join('')||'<p class="muted">No requests.</p>';}
+function backupData(){let data={products,requests,created:new Date().toISOString()};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tools-market-backup.json';a.click();URL.revokeObjectURL(a.href);}
+function restoreData(){let f=$('restoreFile').files[0];if(!f)return alert('Backup file select karein');let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.products)||!Array.isArray(d.requests))throw 0;products=d.products;requests=d.requests;cart=[];save();render();alert('Backup restore ho gaya.');}catch(e){alert('Backup file sahi nahi hai.')}};r.readAsText(f);}
+function deleteProduct(id){products=products.filter(p=>p.id!==id);save();render();}
+function completeRequest(id){let r=requests.find(x=>x.id===id);if(r)r.status='Completed';save();render();}
+$('search').oninput=render;$('category').onchange=render;$('shopBranch').onchange=render;render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
