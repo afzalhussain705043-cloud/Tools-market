@@ -1,12 +1,16 @@
-
 name: Build TOOLS MARKET Android APK
 
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - 'TOOLS_MARKET_ANDROID_PROJECT_API36.zip'
       - '.github/workflows/android.yml'
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -15,16 +19,25 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Verify ZIP
+        run: |
+          ls -l TOOLS_MARKET_ANDROID_PROJECT_API36.zip
+          test -f TOOLS_MARKET_ANDROID_PROJECT_API36.zip
 
       - name: Extract Android project
         run: |
+          mkdir -p android-project
           unzip -q TOOLS_MARKET_ANDROID_PROJECT_API36.zip -d android-project
-          PROJECT_DIR=$(find android-project -name settings.gradle -o -name settings.gradle.kts | head -n 1 | xargs dirname)
+          PROJECT_DIR=$(find android-project \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit | xargs dirname)
           if [ -z "$PROJECT_DIR" ]; then
             echo "Android project not found"
             exit 1
           fi
-          echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -45,18 +58,19 @@ jobs:
           cd "$PROJECT_DIR"
           gradle assembleDebug
 
-      - name: Prepare APK
+      - name: Find APK
         run: |
-          APK=$(find "$PROJECT_DIR" -path '*/build/outputs/apk/debug/*.apk' -type f | head -n 1)
+          APK=$(find "$PROJECT_DIR" -path '*/build/outputs/apk/debug/*.apk' -type f -print -quit)
           if [ -z "$APK" ]; then
             echo "APK not found"
             exit 1
           fi
-          mkdir -p output
-          cp "$APK" output/TOOLS_MARKET.apk
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cp "$APK" "$GITHUB_WORKSPACE/output/TOOLS_MARKET.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: TOOLS-MARKET-APK
           path: output/TOOLS_MARKET.apk
+          if-no-files-found: error
