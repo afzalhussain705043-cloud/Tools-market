@@ -6,9 +6,9 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'TM Tools Market Logo ZIP.zip
-      - '.github/workflows/android.yml'
+    
+      
+      
 
 permissions:
   contents: read
