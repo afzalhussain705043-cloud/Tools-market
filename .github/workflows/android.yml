@@ -7,7 +7,7 @@ on:
     branches:
       - main
     paths:
-      - 'TOOLS_MARKET_ANDROID_PROJECT_API36.zip'
+      - 'AFZAL_TOOLS_MARKET_FINAL_SOURCE.zip
       - '.github/workflows/android.yml'
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
             "https://github.com/afzalhussain705043-cloud/Tools-market/archive/refs/heads/main.zip" \
             -o repository.zip
           unzip -q repository.zip -d repository
-          ZIPFILE=$(find repository -name 'TOOLS_MARKET_ANDROID_PROJECT_API36.zip' -print -quit)
+          ZIPFILE=$(find repository -name 'AFZAL_TOOLS_MARKET_FINAL_SOURCE.zip -print -quit)
           test -n "$ZIPFILE"
           mkdir android-project
           unzip -q "$ZIPFILE" -d android-project
