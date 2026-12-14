@@ -23,7 +23,7 @@ jobs:
             "https://github.com/afzalhussain705043-cloud/Tools-market/archive/refs/heads/main.zip" \
             -o repository.zip
           unzip -q repository.zip -d repository
-          ZIPFILE=$(find repository -name  -TM Tools Market Logo ZIP.zip -quit)
+          ZIPFILE=$(find repository -type f -name '*Logo*.zip' -print -quit)
           test -n "$ZIPFILE"
           mkdir android-project
           unzip -q "$ZIPFILE" -d android-project
