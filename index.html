@@ -20,9 +20,24 @@ const $=id=>document.getElementById(id);let auth,db,functions,user=null,isOwner=
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function msg(id,s,err=false){$(id).textContent=s;$(id).className=err?'err':'ok'}
 function page(id){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='requests')loadMyRequests();}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
-// Private owner entry URL. The Owner tab stays hidden unless Firebase confirms the owner UID.
-if(location.hash==='#owner-access')page('owner');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page))
+// Private Owner Login: logo par 5 baar tap karein.
+let ownerLogoTaps=0;
+let ownerLogoTapTimer=null;
+document.querySelector('.brand').addEventListener('click',()=>{
+  ownerLogoTaps++;
+  clearTimeout(ownerLogoTapTimer);
+
+ ownerLogoTapTimer=setTimeout(()=>{
+    ownerLogoTaps=0;
+  },2500);
+
+  if(ownerLogoTaps>=5){
+    ownerLogoTaps=0;
+    page('owner');
+  }
+});
+  
 function branchStock(p,b){return Number(b==='Khunti'?(p.khunti||0):(p.jamshedpur||0));}
 function render(){let q=$('search').value.toLowerCase(),cat=$('category').value,b=$('shopBranch').value;let cats=[...new Set(products.map(p=>p.category).filter(Boolean))];$('category').innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option ${cat===c?'selected':''}>${esc(c)}</option>`).join('');let shown=products.filter(p=>(p.name||'').toLowerCase().includes(q)&&(!cat||p.category===cat));$('productGrid').innerHTML=shown.map(p=>`<div class="card product"><div class="photo">${p.photo?`<img src="${esc(p.photo)}">`:'🛠️'}</div><h3>${esc(p.name)}</h3><small>${esc(p.brand||p.category||'Power Tools')}</small><div class="price">₹${Number(p.price||0)}</div><span class="pill">${branchStock(p,b)>0?'Available • '+branchStock(p,b)+' at '+b:'Out of stock at '+b}</span><button class="primary small" ${branchStock(p,b)<1?'disabled':''} onclick="addCart('${p.id}')">Add to cart</button></div>`).join('')||'<p class="muted">Products will appear here when the owner adds them.</p>';let total=0,count=0;$('cartList').innerHTML=cart.map(c=>{let p=products.find(x=>x.id===c.id);if(!p)return'';total+=Number(p.price)*c.qty;count+=c.qty;return `<div class="item"><span>${esc(p.name)} × ${c.qty}<br><small>${esc(c.branch)}</small></span><b>₹${Number(p.price)*c.qty} <button class="small" onclick="removeCart('${c.id}','${c.branch}')">−</button></b></div>`}).join('')||'<p class="muted">Cart empty.</p>';$('cartTotal').textContent='Total: ₹'+total;$('cartCount').textContent=count+' items';$('checkoutBtn').disabled=!user||!cart.length; if(!user)$('userLine').textContent='Order place karne ke liye Account tab se customer login/signup karein.';else $('userLine').textContent='Logged in: '+(user.email||'Customer');if(isOwner)renderOwner();}
 function addCart(id){let b=$('shopBranch').value,p=products.find(x=>x.id===id);if(!p)return;let c=cart.find(x=>x.id===id&&x.branch===b);if(c)c.qty=Math.min(branchStock(p,b),c.qty+1);else cart.push({id,branch:b,qty:1});render();}function removeCart(id,b){let c=cart.find(x=>x.id===id&&x.branch===b);if(c){c.qty--;if(c.qty<=0)cart=cart.filter(x=>x!==c)}render();}
